@@ -119,7 +119,7 @@ function Preview({ image }, ref) {
             maxWidth: image.objectFit === 'contain' ? '100%' : undefined,
             maxHeight: image.objectFit === 'contain' ? '100%' : undefined,
           }}
-          alt="Instagram post preview"
+          alt="Post preview"
           className="transition-transform duration-75"
         />
       </div>

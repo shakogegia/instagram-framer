@@ -9,11 +9,11 @@ import { ThemeProvider } from '@/providers/theme-provider'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata = {
-  title: 'Instagram Framer',
-  description: 'Upload your images and get a ready-to-post Instagram post.',
-  keywords: 'instagram, post, frame, image, upload',
-  image: '/meta.png',
-  url: 'https://www.instagram-framer.app',
+  metadataBase: new URL('https://framer.gegia.dev'),
+  title: 'Post Framer',
+  description:
+    'Add a frame to your photos and get them ready to post, without cropping.',
+  keywords: 'photo, post, frame, border, image',
   manifest: '/manifest.webmanifest',
 }
 

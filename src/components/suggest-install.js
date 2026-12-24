@@ -1,7 +1,7 @@
 import React from 'react'
 import { IoShareOutline } from 'react-icons/io5'
 
-export default function SuggestInstall({ title = 'Instagram Framer' }) {
+export default function SuggestInstall({ title = 'Post Framer' }) {
   return (
     <div className="bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-400">
       <div className="container px-6 py-2 max-w-3xl mx-auto font-light">

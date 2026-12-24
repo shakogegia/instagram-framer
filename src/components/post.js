@@ -42,7 +42,7 @@ export default function Post() {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <div>
-            <div className="w-10 h-10 rounded-full bg-instagram p-0.5">
+            <div className="w-10 h-10 rounded-full bg-neutral-300 dark:bg-neutral-600 p-0.5">
               <div className="w-full h-full rounded-full border-2 border-white overflow-hidden">
                 <img
                   className="w-full h-full object-cover"

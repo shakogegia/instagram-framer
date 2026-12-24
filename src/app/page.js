@@ -45,10 +45,11 @@ export default function Home() {
         <main className="flex flex-col min-h-screen bg-white dark:bg-black p-4 md:p-12">
           <div className="max-w-xl mx-auto w-full border-b dark:border-neutral-700 pb-8 mb-8">
             <div className="flex flex-col gap-2 mx-auto text-center">
-              <h1 className="font-fsp text-3xl font-light">Instagram Framer</h1>
+              <h1 className="text-3xl font-bold tracking-tight">Post Framer</h1>
               <div>
                 <p className="text-sm font-semibold">
-                  Upload your images and get a ready-to-post Instagram post.
+                  Add a frame to your photos and get them ready to post, without
+                  cropping.
                 </p>
                 <p className="text-xs font-normal">
                   No images are stored on our servers.
