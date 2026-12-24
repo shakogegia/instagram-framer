@@ -8,7 +8,7 @@ import {
   LuBookmark,
   LuHeart,
   LuMessageCircle,
-  LuMoreHorizontal,
+  LuEllipsis,
   LuSend,
   LuSettings,
 } from 'react-icons/lu'
@@ -58,7 +58,7 @@ export default function Post() {
           </div>
         </div>
         <div>
-          <LuMoreHorizontal className="w-6 h-6 hidden md:block" />
+          <LuEllipsis className="w-6 h-6 hidden md:block" />
           <LuSettings
             className="w-6 h-6 md:hidden"
             onClick={() => {
@@ -69,9 +69,9 @@ export default function Post() {
       </div>
       <div
         className={classnames(
-          'rounded overflow-hidden',
+          'rounded-sm overflow-hidden',
           'border dark:border-neutral-700 transition-all',
-          'rounded overflow-hidden',
+          'rounded-sm overflow-hidden',
           'border dark:border-neutral-700 transition-all',
         )}
         style={{

@@ -7,7 +7,7 @@ export default function ColorPicker({ id, label, ...props }) {
       <input
         id={id}
         type="color"
-        className="flex-shrink-0 p-0 m-0 shadow-none rounded-color-picker w-4 h-4 border-[1px]"
+        className="shrink-0 p-0 m-0 shadow-none rounded-color-picker w-4 h-4 border-[1px]"
         {...props}
         style={{ background: 'none' }}
       />

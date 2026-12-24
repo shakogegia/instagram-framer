@@ -1,9 +1,43 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+@import '../assets/fonts/fsp-regular/stylesheet.css';
+@import '../assets/fonts/fsp-bold/stylesheet.css';
 
-@import url(../assets/fonts/fsp-regular/stylesheet.css);
-@import url(../assets/fonts/fsp-bold/stylesheet.css);
+@theme {
+  --font-fsp: 'fontspring_demo_-_blue_vinyRg';
+  --font-fsp-bold: 'fontspring_demo_-_blue_vinyBd-bold';
+
+  --background-image-gradient-radial: radial-gradient(var(--tw-gradient-stops));
+  --background-image-gradient-conic: conic-gradient(
+    from 180deg at 50% 50%,
+    var(--tw-gradient-stops)
+  );
+  --background-image-instagram: linear-gradient(
+    30deg,
+    rgba(255, 198, 0, 1) 0%,
+    rgba(255, 61, 53, 1) 51%,
+    rgba(209, 0, 196, 1) 86%
+  );
+}
+
+/*
+  Keep the Tailwind v3 defaults for borders and button cursors.
+  The border color must stay a hex value: html2canvas reads it from every
+  element in the preview and throws on oklch(), which v4's palette uses.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: #e5e7eb;
+  }
+
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}
 
 :root {
   --foreground-rgb: 0, 0, 0;

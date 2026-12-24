@@ -59,11 +59,11 @@ export default function Home() {
           </div>
 
           <div className={classnames('container flex justify-center mx-auto')}>
-            <div className="flex gap-8 divide-x dark:divide-neutral-700">
+            <div className="flex gap-8">
               <Post />
 
               {images.length > 0 && (
-                <div className="hidden md:block">
+                <div className="hidden md:block border-l dark:border-neutral-700">
                   <Settings key={selectedImage?.id} />
                 </div>
               )}

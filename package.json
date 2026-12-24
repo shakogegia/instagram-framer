@@ -9,30 +9,31 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint ."
   },
   "dependencies": {
-    "classnames": "^2.3.2",
+    "classnames": "^2.5.1",
     "file-saver": "^2.0.5",
-    "framer-motion": "^10.16.4",
-    "html-to-image": "^1.11.11",
+    "framer-motion": "^15.0.3",
+    "html-to-image": "^2.3.5",
     "html2canvas": "^1.4.1",
-    "jszip": "^3.10.1",
-    "next": "14.0.0",
-    "next-themes": "^0.2.1",
-    "react": "^18",
-    "react-dom": "^18",
-    "react-dropzone": "^14.2.3",
-    "react-icons": "^4.11.0",
-    "uuid": "^9.0.1"
+    "jszip": "^3.10.2",
+    "next": "16.5.3",
+    "next-themes": "^0.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-dropzone": "^20.2.3",
+    "react-icons": "^5.7.0",
+    "uuid": "^14.0.3"
   },
   "devDependencies": {
-    "autoprefixer": "^10",
-    "eslint": "^8",
-    "eslint-config-next": "14.0.0",
-    "eslint-config-prettier": "^9.0.0",
-    "postcss": "^8",
-    "prettier": "^3.0.3",
-    "tailwindcss": "^3"
+    "@tailwindcss/postcss": "^4.3.5",
+    "eslint": "^10.17.0",
+    "eslint-config-next": "16.5.3",
+    "eslint-config-prettier": "^10.2.0",
+    "postcss": "^8.5.35",
+    "prettier": "^3.10.3",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~6.0.0"
   }
 }

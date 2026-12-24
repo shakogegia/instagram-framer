@@ -8,7 +8,7 @@ export default function Checkbox({ label, id, ...props }) {
         id={`checkbox-${id}`}
         name={`checkbox-${id}`}
         type="checkbox"
-        className="h-4 w-4 rounded"
+        className="h-4 w-4 rounded-sm"
         {...props}
       />
     </div>
