@@ -21,7 +21,7 @@ export function Sidebar() {
             }}
             transition={{ type: 'spring', bounce: 0, duration: 0.2 }}
             onClick={() => setSideBar((sideBar) => !sideBar)}
-            className="bg-transparent dark:bg-white dark:bg-opacity-80 px-5 fixed h-full w-full flex items-center justify-center top-0 left-0"
+            className="bg-transparent dark:bg-white/80 px-5 fixed h-full w-full flex items-center justify-center top-0 left-0"
           />
           <motion.div
             initial={{ x: '100%' }}
