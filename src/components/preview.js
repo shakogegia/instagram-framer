@@ -4,6 +4,10 @@ import { useImages, useStore } from '@/providers/store-provider'
 import { forwardRef, useEffect, useRef, useState } from 'react'
 import classnames from 'classnames'
 
+function clamp(value, limit) {
+  return Math.min(limit, Math.max(-limit, value))
+}
+
 function Preview({ image }, ref) {
   const { updateImage } = useStore()
 
@@ -14,8 +18,7 @@ function Preview({ image }, ref) {
   const [x, setX] = useState(0)
   const [y, setY] = useState(0)
 
-  const [dragStartX, setDragStartX] = useState(null)
-  const [dragStartY, setDragStartY] = useState(null)
+  const dragRef = useRef(null)
 
   useEffect(() => {
     setX(0)
@@ -28,57 +31,44 @@ function Preview({ image }, ref) {
     }
   }, [image.id])
 
-  function onMouseMove(e) {
-    if (!dragStartX || !dragStartY) return
+  // How far the image can move from the center before its edge enters the frame.
+  // Uses layout sizes, because measured bounds lag behind the CSS transition.
+  function getDragLimits() {
+    const { offsetWidth, offsetHeight } = imageRef.current
+    const { clientWidth, clientHeight } = containerRef.current
 
-    const imageBounds = imageRef.current.getBoundingClientRect()
-    const containerBounds = containerRef.current.getBoundingClientRect()
+    const angle = (image.rotate * Math.PI) / 180
+    const cos = Math.abs(Math.cos(angle))
+    const sin = Math.abs(Math.sin(angle))
+    const width = (offsetWidth * cos + offsetHeight * sin) * image.scale
+    const height = (offsetWidth * sin + offsetHeight * cos) * image.scale
 
-    requestAnimationFrame(() => {
-      const newY = e.clientY - dragStartY
-      const newX = e.clientX - dragStartX
-
-      const canMoveBottom = imageBounds.y + newY < containerBounds.y
-      const canMoveTop =
-        imageBounds.y + newY + imageBounds.height >
-        containerBounds.y + containerBounds.height
-      if (canMoveBottom && canMoveTop) {
-        setY(newY)
-      }
-
-      const canMoveRight = imageBounds.x + newX < containerBounds.x
-      const canMoveLeft =
-        imageBounds.x + newX + imageBounds.width >
-        containerBounds.x + containerBounds.width
-
-      if (canMoveRight && canMoveLeft) {
-        setX(newX)
-      }
-    })
-  }
-
-  function onDragStart(e) {
-    setDragStartX(e.clientX)
-    setDragStartY(e.clientY)
-  }
-
-  function onDragStopped(e) {
-    window.removeEventListener('mousemove', onMouseMove)
-    window.removeEventListener('mouseup', onDragStopped)
-  }
-
-  function onMouseDown(e) {
-    onDragStart(e)
-    window.addEventListener('mousemove', onMouseMove)
-    window.addEventListener('mouseup', onDragStopped)
-  }
-
-  useEffect(() => {
-    return () => {
-      window.removeEventListener('mousemove', onMouseMove)
-      window.removeEventListener('mouseup', onDragStopped)
+    return {
+      x: Math.max(0, (width - clientWidth) / 2),
+      y: Math.max(0, (height - clientHeight) / 2),
     }
-  }, [])
+  }
+
+  function onPointerDown(e) {
+    if (e.button !== 0 || !e.isPrimary) return
+
+    e.currentTarget.setPointerCapture(e.pointerId)
+    dragRef.current = { offsetX: e.clientX - x, offsetY: e.clientY - y }
+  }
+
+  function onPointerMove(e) {
+    if (!dragRef.current || !e.isPrimary) return
+
+    const { offsetX, offsetY } = dragRef.current
+    const limits = getDragLimits()
+
+    setX(clamp(e.clientX - offsetX, limits.x))
+    setY(clamp(e.clientY - offsetY, limits.y))
+  }
+
+  function onPointerEnd(e) {
+    if (e.isPrimary) dragRef.current = null
+  }
 
   return (
     <div
@@ -102,13 +92,18 @@ function Preview({ image }, ref) {
           'flex justify-center items-center',
           'w-full h-full max-w-full max-h-full overflow-hidden relative transition-all duration-75',
         )}
-        onMouseDown={onMouseDown}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerEnd}
+        onPointerCancel={onPointerEnd}
         ref={containerRef}
-        style={{}}
+        // Let touch drags move a zoomed image instead of scrolling the page.
+        style={{ touchAction: image.scale > 1 ? 'none' : undefined }}
       >
         <img
           ref={imageRef}
           src={image.image}
+          draggable={false}
           style={{
             border: `${image.border}px solid ${image.borderColor}`,
             transform: `translate(${x}px, ${y}px) rotate(${image.rotate}deg) scale(${image.scale}) scaleX(${image.scaleX}) scaleY(${image.scaleY})`,
